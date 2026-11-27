@@ -1,0 +1,42 @@
+services:
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: surveyhub
+      POSTGRES_USER: surveyhub
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-surveyhub_local_dev_only}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U surveyhub -d surveyhub]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports:
+      - 127.0.0.1:8025:8025
+  backend:
+    build: ./backend
+    command: [-seed]
+    environment:
+      DATABASE_URL: postgres://surveyhub:${POSTGRES_PASSWORD:-surveyhub_local_dev_only}@database:5432/surveyhub?sslmode=disable
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:8088}
+      APP_ENV: development
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      SMTP_FROM: hello@surveyhub.local
+    volumes:
+      - upload_data:/app/data
+    depends_on:
+      database:
+        condition: service_healthy
+  frontend:
+    build: ./frontend
+    ports:
+      - 127.0.0.1:8088:80
+    depends_on:
+      - backend
+volumes:
+  postgres_data:
+  upload_data:

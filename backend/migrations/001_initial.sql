@@ -1,0 +1,27 @@
+-- 001: persisted entity documents with indexed workspace/survey partitions.
+CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, scope TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, payload TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_users_scope_date ON users (scope,created_at);
+CREATE TABLE IF NOT EXISTS workspaces (id TEXT PRIMARY KEY, scope TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, payload TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_workspaces_scope_date ON workspaces (scope,created_at);
+CREATE TABLE IF NOT EXISTS members (id TEXT PRIMARY KEY, scope TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, payload TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_members_scope_date ON members (scope,created_at);
+CREATE TABLE IF NOT EXISTS surveys (id TEXT PRIMARY KEY, scope TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, payload TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_surveys_scope_date ON surveys (scope,created_at);
+CREATE TABLE IF NOT EXISTS versions (id TEXT PRIMARY KEY, scope TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, payload TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_versions_scope_date ON versions (scope,created_at);
+CREATE TABLE IF NOT EXISTS responses (id TEXT PRIMARY KEY, scope TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, payload TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_responses_scope_date ON responses (scope,created_at);
+CREATE TABLE IF NOT EXISTS uploads (id TEXT PRIMARY KEY, scope TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, payload TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_uploads_scope_date ON uploads (scope,created_at);
+CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, scope TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, payload TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_sessions_scope_date ON sessions (scope,created_at);
+CREATE TABLE IF NOT EXISTS invitations (id TEXT PRIMARY KEY, scope TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, payload TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_invitations_scope_date ON invitations (scope,created_at);
+CREATE TABLE IF NOT EXISTS resets (id TEXT PRIMARY KEY, scope TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, payload TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_resets_scope_date ON resets (scope,created_at);
+CREATE TABLE IF NOT EXISTS activities (id TEXT PRIMARY KEY, scope TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, payload TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_activities_scope_date ON activities (scope,created_at);
+CREATE TABLE IF NOT EXISTS exports (id TEXT PRIMARY KEY, scope TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, payload TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_exports_scope_date ON exports (scope,created_at);
+CREATE TABLE IF NOT EXISTS transaction_lock (id INTEGER PRIMARY KEY);
+INSERT INTO transaction_lock (id) VALUES (1) ON CONFLICT (id) DO NOTHING;

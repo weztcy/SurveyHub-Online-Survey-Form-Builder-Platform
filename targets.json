@@ -1,0 +1,314 @@
+{
+  "baseUrl": "http://127.0.0.1:5173",
+  "format": "1",
+  "outDir": "screenshots",
+  "targets": [
+    {
+      "module": "01-Public",
+      "name": "Layar Login",
+      "route": "/login",
+      "isOverlay": true,
+      "role": "Public",
+      "waitForSelector": ".auth-page"
+    },
+    {
+      "module": "01-Public",
+      "name": "Layar Registrasi Akun",
+      "route": "/register",
+      "isOverlay": true,
+      "role": "Public",
+      "waitForSelector": ".auth-page"
+    },
+    {
+      "module": "01-Public",
+      "name": "Layar Lupa Kata Sandi",
+      "route": "/forgot-password",
+      "isOverlay": true,
+      "role": "Public",
+      "waitForSelector": ".auth-page"
+    },
+    {
+      "module": "01-Public",
+      "name": "Formulir Survei Publik — Customer Satisfaction",
+      "route": "/s/demo-survey-01",
+      "role": "Public",
+      "waitForSelector": ".public-page, .survey-card, form"
+    },
+    {
+      "module": "02-Workspace-Portal",
+      "name": "Menu: Overview Dashboard Workspace",
+      "route": "/",
+      "role": "User",
+      "cookies": [
+        {
+          "name": "surveyhub_session",
+          "value": "eb04897e407939c9556127f4ef15cacdffb1d19ea098c11c8246d42416199a66",
+          "domain": "127.0.0.1",
+          "path": "/"
+        }
+      ],
+      "localStorage": {
+        "surveyhub_workspace": "workspace-studio"
+      },
+      "waitForSelector": ".stat-card, .dashboard-grid, .panel"
+    },
+    {
+      "module": "02-Workspace-Portal",
+      "name": "Menu: Semua Survei & Manajemen Status",
+      "route": "/surveys",
+      "role": "User",
+      "cookies": [
+        {
+          "name": "surveyhub_session",
+          "value": "eb04897e407939c9556127f4ef15cacdffb1d19ea098c11c8246d42416199a66",
+          "domain": "127.0.0.1",
+          "path": "/"
+        }
+      ],
+      "localStorage": {
+        "surveyhub_workspace": "workspace-studio"
+      },
+      "waitForSelector": ".survey-grid, .survey-card, .survey-list-toolbar"
+    },
+    {
+      "module": "02-Workspace-Portal",
+      "name": "Aksi Menu Survei: Modal Buat Survei Baru",
+      "route": "/surveys",
+      "role": "User",
+      "clickSelector": "button:has-text(\"Buat survei\")",
+      "isOverlay": true,
+      "cookies": [
+        {
+          "name": "surveyhub_session",
+          "value": "eb04897e407939c9556127f4ef15cacdffb1d19ea098c11c8246d42416199a66",
+          "domain": "127.0.0.1",
+          "path": "/"
+        }
+      ],
+      "localStorage": {
+        "surveyhub_workspace": "workspace-studio"
+      },
+      "waitForSelector": ".modal, [role=\"dialog\"], .modal-overlay"
+    },
+    {
+      "module": "02-Workspace-Portal",
+      "name": "Menu: Template & Inspirasi Survei",
+      "route": "/templates",
+      "role": "User",
+      "cookies": [
+        {
+          "name": "surveyhub_session",
+          "value": "eb04897e407939c9556127f4ef15cacdffb1d19ea098c11c8246d42416199a66",
+          "domain": "127.0.0.1",
+          "path": "/"
+        }
+      ],
+      "localStorage": {
+        "surveyhub_workspace": "workspace-studio"
+      },
+      "waitForSelector": ".template-card, .templates-grid, .page-heading"
+    },
+    {
+      "module": "02-Workspace-Portal",
+      "name": "Menu: Analitik & Metrik Workspace",
+      "route": "/analytics",
+      "role": "User",
+      "cookies": [
+        {
+          "name": "surveyhub_session",
+          "value": "eb04897e407939c9556127f4ef15cacdffb1d19ea098c11c8246d42416199a66",
+          "domain": "127.0.0.1",
+          "path": "/"
+        }
+      ],
+      "localStorage": {
+        "surveyhub_workspace": "workspace-studio"
+      },
+      "waitForSelector": ".stat-card, .panel, .overview-hero"
+    },
+    {
+      "module": "02-Workspace-Portal",
+      "name": "Survey Workspace: Tab Builder (Penyunting Pertanyaan)",
+      "route": "/surveys/survey-01/builder",
+      "role": "User",
+      "cookies": [
+        {
+          "name": "surveyhub_session",
+          "value": "eb04897e407939c9556127f4ef15cacdffb1d19ea098c11c8246d42416199a66",
+          "domain": "127.0.0.1",
+          "path": "/"
+        }
+      ],
+      "localStorage": {
+        "surveyhub_workspace": "workspace-studio"
+      },
+      "waitForSelector": ".builder-layout, .builder-canvas, .question-card"
+    },
+    {
+      "module": "02-Workspace-Portal",
+      "name": "Aksi Builder: Modal Preview Formulir Draft",
+      "route": "/surveys/survey-01/builder",
+      "role": "User",
+      "clickSelector": "button:has-text(\"Preview\")",
+      "isOverlay": true,
+      "cookies": [
+        {
+          "name": "surveyhub_session",
+          "value": "eb04897e407939c9556127f4ef15cacdffb1d19ea098c11c8246d42416199a66",
+          "domain": "127.0.0.1",
+          "path": "/"
+        }
+      ],
+      "localStorage": {
+        "surveyhub_workspace": "workspace-studio"
+      },
+      "waitForSelector": ".preview-overlay, .preview-page"
+    },
+    {
+      "module": "02-Workspace-Portal",
+      "name": "Survey Workspace: Tab Respons Responden",
+      "route": "/surveys/survey-01/responses",
+      "role": "User",
+      "cookies": [
+        {
+          "name": "surveyhub_session",
+          "value": "eb04897e407939c9556127f4ef15cacdffb1d19ea098c11c8246d42416199a66",
+          "domain": "127.0.0.1",
+          "path": "/"
+        }
+      ],
+      "localStorage": {
+        "surveyhub_workspace": "workspace-studio"
+      },
+      "waitForSelector": "table, .panel, .response-row, .table-scroll"
+    },
+    {
+      "module": "02-Workspace-Portal",
+      "name": "Survey Workspace: Tab Analitik Survei",
+      "route": "/surveys/survey-01/analytics",
+      "role": "User",
+      "cookies": [
+        {
+          "name": "surveyhub_session",
+          "value": "eb04897e407939c9556127f4ef15cacdffb1d19ea098c11c8246d42416199a66",
+          "domain": "127.0.0.1",
+          "path": "/"
+        }
+      ],
+      "localStorage": {
+        "surveyhub_workspace": "workspace-studio"
+      },
+      "waitForSelector": ".analytics-grid, .chart-block, .panel"
+    },
+    {
+      "module": "02-Workspace-Portal",
+      "name": "Survey Workspace: Tab Pengaturan Survei",
+      "route": "/surveys/survey-01/settings",
+      "role": "User",
+      "cookies": [
+        {
+          "name": "surveyhub_session",
+          "value": "eb04897e407939c9556127f4ef15cacdffb1d19ea098c11c8246d42416199a66",
+          "domain": "127.0.0.1",
+          "path": "/"
+        }
+      ],
+      "localStorage": {
+        "surveyhub_workspace": "workspace-studio"
+      },
+      "waitForSelector": "form, .settings-grid, .panel"
+    },
+    {
+      "module": "02-Workspace-Portal",
+      "name": "Survey Workspace: Tab Bagikan & Distribusi Survei",
+      "route": "/surveys/survey-01/share",
+      "role": "User",
+      "cookies": [
+        {
+          "name": "surveyhub_session",
+          "value": "eb04897e407939c9556127f4ef15cacdffb1d19ea098c11c8246d42416199a66",
+          "domain": "127.0.0.1",
+          "path": "/"
+        }
+      ],
+      "localStorage": {
+        "surveyhub_workspace": "workspace-studio"
+      },
+      "waitForSelector": ".share-grid, .copy-field, .panel"
+    },
+    {
+      "module": "02-Workspace-Portal",
+      "name": "Menu Sekunder: Anggota Tim & Manajemen Akses",
+      "route": "/team",
+      "role": "User",
+      "cookies": [
+        {
+          "name": "surveyhub_session",
+          "value": "eb04897e407939c9556127f4ef15cacdffb1d19ea098c11c8246d42416199a66",
+          "domain": "127.0.0.1",
+          "path": "/"
+        }
+      ],
+      "localStorage": {
+        "surveyhub_workspace": "workspace-studio"
+      },
+      "waitForSelector": "table, .team-table, .team-info-strip"
+    },
+    {
+      "module": "02-Workspace-Portal",
+      "name": "Aksi Tim: Modal Undang Anggota Baru",
+      "route": "/team",
+      "role": "User",
+      "clickSelector": "button:has-text(\"Undang anggota\")",
+      "isOverlay": true,
+      "cookies": [
+        {
+          "name": "surveyhub_session",
+          "value": "eb04897e407939c9556127f4ef15cacdffb1d19ea098c11c8246d42416199a66",
+          "domain": "127.0.0.1",
+          "path": "/"
+        }
+      ],
+      "localStorage": {
+        "surveyhub_workspace": "workspace-studio"
+      },
+      "waitForSelector": ".modal, [role=\"dialog\"], .modal-overlay"
+    },
+    {
+      "module": "02-Workspace-Portal",
+      "name": "Menu Sekunder: Pengaturan Workspace & Profil Akun",
+      "route": "/settings",
+      "role": "User",
+      "cookies": [
+        {
+          "name": "surveyhub_session",
+          "value": "eb04897e407939c9556127f4ef15cacdffb1d19ea098c11c8246d42416199a66",
+          "domain": "127.0.0.1",
+          "path": "/"
+        }
+      ],
+      "localStorage": {
+        "surveyhub_workspace": "workspace-studio"
+      },
+      "waitForSelector": "form, .settings-form, .panel"
+    },
+    {
+      "module": "03-Admin-Panel",
+      "name": "Menu: Administrasi Platform & Operasional Akun",
+      "route": "/admin",
+      "role": "Admin",
+      "cookies": [
+        {
+          "name": "surveyhub_session",
+          "value": "eb04897e407939c9556127f4ef15cacdffb1d19ea098c11c8246d42416199a66",
+          "domain": "127.0.0.1",
+          "path": "/"
+        }
+      ],
+      "localStorage": {
+        "surveyhub_workspace": "workspace-studio"
+      },
+      "waitForSelector": ".stats-grid, .team-table, .activity-panel"
+    }
+  ]
+}

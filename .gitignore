@@ -1,0 +1,40 @@
+# Environment
+.env
+.env*.local
+!.env.example
+
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Build & Cache
+.next/
+.venv/
+frontend/dist/
+backend/bin/
+*.exe
+*.out
+*.test
+*.tsbuildinfo
+**/__pycache__/
+**/*.py[cod]
+
+# Data, DB & Runtime
+backend/data/
+.runtime/
+backups/
+*.db
+*.db-shm
+*.db-wal
+
+# Testing & Coverage
+coverage/
+test-results/
+playwright-report/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
